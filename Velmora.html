@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velmora — стильний одяг за принципом ціна-якість</title>
+  <meta name="description" content="Velmora — сучасний магазин одягу, де поєднуються стиль, комфорт і принцип ціна-якість." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f3ee;
+      --bg-soft: #fbf8f4;
+      --card: rgba(255, 255, 255, 0.72);
+      --text: #1f1a17;
+      --muted: #6a5f58;
+      --line: rgba(79, 63, 53, 0.14);
+      --accent: #8c6a4f;
+      --accent-dark: #6f513c;
+      --shadow: 0 18px 60px rgba(60, 41, 28, 0.10);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --container: 1240px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Manrope", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(201, 171, 143, 0.14), transparent 28%),
+        radial-gradient(circle at right center, rgba(140, 106, 79, 0.10), transparent 24%),
+        linear-gradient(180deg, #fcfaf7 0%, #f6f1eb 100%);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--container));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.66);
+      border: 1px solid rgba(140, 106, 79, 0.16);
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(88, 64, 44, 0.05);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 0.95;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-text {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(250, 246, 241, 0.72);
+      border-bottom: 1px solid rgba(120, 92, 71, 0.08);
+    }
+
+    .nav {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand small {
+      display: block;
+      font-family: "Manrope", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-top: -4px;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .nav-menu a {
+      font-size: 15px;
+      font-weight: 600;
+      color: #3f352f;
+      transition: 0.25s ease;
+    }
+
+    .nav-menu a:hover {
+      color: var(--accent-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: white;
+      box-shadow: 0 14px 30px rgba(111, 81, 60, 0.22);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 34px rgba(111, 81, 60, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.7);
+      color: var(--text);
+      border: 1px solid rgba(111, 81, 60, 0.14);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.95);
+    }
+
+    .hero {
+      padding: 72px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-main,
+    .hero-side {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+      min-height: 620px;
+    }
+
+    .hero-main {
+      background:
+        linear-gradient(180deg, rgba(20,16,12,0.22), rgba(20,16,12,0.42)),
+        url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      padding: 42px;
+    }
+
+    .hero-content {
+      max-width: 680px;
+      color: #fff;
+    }
+
+    .hero-content h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(54px, 8vw, 98px);
+      line-height: 0.92;
+      font-weight: 700;
+      margin: 18px 0 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-content p {
+      font-size: clamp(16px, 2vw, 20px);
+      max-width: 590px;
+      color: rgba(255,255,255,0.90);
+    }
+
+    .hero-buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-side {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.08)),
+        #f1e7dc;
+      padding: 28px;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 18px;
+    }
+
+    .hero-side-image {
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 360px;
+      background:
+        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80") center/cover no-repeat;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28);
+    }
+
+    .hero-side-card {
+      background: rgba(255,255,255,0.68);
+      border: 1px solid rgba(120, 92, 71, 0.10);
+      backdrop-filter: blur(8px);
+      border-radius: 26px;
+      padding: 24px;
+    }
+
+    .hero-side-card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .hero-side-card p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .point {
+      background: rgba(255,255,255,0.60);
+      border: 1px solid rgba(140,106,79,0.10);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 10px 35px rgba(60, 41, 28, 0.05);
+    }
+
+    .point strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--accent-dark);
+    }
+
+    .point span {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .about-photo {
+      min-height: 520px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background:
+        linear-gradient(180deg, rgba(21,17,14,0.10), rgba(21,17,14,0.18)),
+        url("https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+    }
+
+    .about-card {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(120, 92, 71, 0.10);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 44px;
+    }
+
+    .about-card h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(38px, 5vw, 60px);
+      line-height: 0.95;
+      margin-bottom: 20px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 18px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .pill {
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: #f7efe7;
+      border: 1px solid rgba(140, 106, 79, 0.10);
+      color: #5a493f;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(120, 92, 71, 0.10);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 48px rgba(60, 41, 28, 0.14);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 0.86 / 1;
+      overflow: hidden;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.05);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.90);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .product-body {
+      padding: 24px;
+    }
+
+    .product-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 32px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+      min-height: 48px;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .price-wrap strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .price-wrap span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.72);
+      border-radius: 28px;
+      border: 1px solid rgba(120, 92, 71, 0.10);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-number {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f0e3d7, #f8f1ea);
+      color: var(--accent-dark);
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .quote-box {
+      background:
+        linear-gradient(135deg, rgba(140,106,79,0.95), rgba(97,71,53,0.95));
+      color: white;
+      border-radius: 34px;
+      padding: 54px;
+      box-shadow: 0 22px 54px rgba(76, 53, 38, 0.26);
+      text-align: center;
+    }
+
+    .quote-box p {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .quote-box span {
+      display: block;
+      font-size: 18px;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .contact-card,
+    .contact-form {
+      background: rgba(255,255,255,0.74);
+      border: 1px solid rgba(120, 92, 71, 0.10);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card {
+      padding: 36px;
+    }
+
+    .contact-card h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(38px, 5vw, 56px);
+      line-height: 0.98;
+      margin-bottom: 18px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 22px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-item {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: #fbf7f2;
+      border: 1px solid rgba(120, 92, 71, 0.08);
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 13px;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 5px;
+    }
+
+    .contact-form {
+      padding: 36px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field,
+    .field-full {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #4a3f39;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(120, 92, 71, 0.14);
+      border-radius: 18px;
+      background: #fffdfa;
+      padding: 16px 18px;
+      font: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(140, 106, 79, 0.52);
+      box-shadow: 0 0 0 4px rgba(140, 106, 79, 0.10);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .site-footer {
+      padding: 28px 0 46px;
+    }
+
+    .footer-box {
+      border-top: 1px solid rgba(120, 92, 71, 0.10);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 1160px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features-grid,
+      .hero-points {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main,
+      .hero-side {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-menu,
+      .nav-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .hero {
+        padding-top: 34px;
+      }
+
+      .hero-main {
+        padding: 26px;
+      }
+
+      .hero-content h1 {
+        font-size: 54px;
+      }
+
+      .about-card,
+      .contact-card,
+      .contact-form,
+      .quote-box {
+        padding: 26px;
+      }
+
+      .catalog-grid,
+      .features-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 74px 0;
+      }
+
+      .section-title,
+      .about-card h2,
+      .contact-card h2 {
+        font-size: 44px;
+      }
+
+      .product-title {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand">
+        Velmora
+        <small>стиль. комфорт. ціна-якість</small>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#about">Про нас</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#advantages">Переваги</a>
+        <a href="#contact">Контакти</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn-secondary" href="#catalog">Дивитися моделі</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div class="hero-content">
+              <div class="badge">Нова колекція Velmora</div>
+              <h1>Стильний одяг, де справді відчувається ціна-якість</h1>
+              <p>
+                Velmora — це сучасний магазин одягу для тих, хто обирає естетику,
+                комфорт і розумну вартість. Ми поєднуємо актуальні моделі,
+                приємні тканини та продуманий крій у кожній позиції.
+              </p>
+              <div class="hero-buttons">
+                <a class="btn" href="#catalog">Перейти до каталогу</a>
+                <a class="btn-secondary" href="#about">Дізнатися більше</a>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-side">
+            <div class="hero-side-image"></div>
+            <div class="hero-side-card">
+              <h3>Velmora</h3>
+              <p>
+                Одяг, який виглядає дорого, носиться комфортно й залишається
+                доступним. Саме тому основа нашого бренду — чесний баланс
+                між стилем, якістю та ціною.
+              </p>
+              <a class="btn" href="#contact">Замовити консультацію</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="hero-points">
+          <div class="point">
+            <strong>ціна</strong>
+            <span>розумна вартість без переплат</span>
+          </div>
+          <div class="point">
+            <strong>якість</strong>
+            <span>приємні тканини та акуратний пошив</span>
+          </div>
+          <div class="point">
+            <strong>стиль</strong>
+            <span>сучасні силуети для щоденних образів</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-photo"></div>
+
+          <div class="about-card">
+            <div class="badge">Про бренд</div>
+            <h2>Ми створюємо гардероб, який працює на тебе щодня</h2>
+            <p>
+              Velmora — це магазин одягу, орієнтований на покупців, які хочуть
+              виглядати елегантно без зайвих витрат. Ми уважно підходимо до
+              вибору моделей, фактур і кольорів, щоб кожна річ легко поєднувалася
+              з іншими елементами гардероба.
+            </p>
+            <p>
+              Наш бізнес характеризується простим і зрозумілим принципом:
+              <strong>ціна-якість</strong>. Це означає, що ми прагнемо дати
+              клієнту максимум стилю, комфорту та практичності за обґрунтовану ціну.
+            </p>
+
+            <div class="pill-list">
+              <div class="pill">Сучасний дизайн</div>
+              <div class="pill">Актуальні фасони</div>
+              <div class="pill">Комфортні матеріали</div>
+              <div class="pill">Продумана посадка</div>
+              <div class="pill">Щоденна елегантність</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="badge">Каталог</div>
+            <h2 class="section-title">Найпопулярніші категорії</h2>
+          </div>
+          <p class="section-text">
+            Лаконічні силуети, м’які кольори й універсальні речі для образів,
+            які виглядають дорого та доречно в будь-якому ритмі життя.
+          </p>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-tag">новинка</span>
+              <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=900&q=80" alt="Жіночий костюм">
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">Костюми</h3>
+              <p class="product-desc">
+                Вишукані комплекти для офісу, подій і щоденних образів.
+              </p>
+              <div class="product-bottom">
+                <div class="price-wrap">
+                  <strong>від 2190 грн</strong>
+                  <span>стиль і практичність</span>
+                </div>
+                <a class="btn-secondary" href="#contact">Обрати</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-tag">хіт</span>
+              <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Жіночі блузки">
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">Блузки</h3>
+              <p class="product-desc">
+                Легкі, елегантні та універсальні моделі на кожен день.
+              </p>
+              <div class="product-bottom">
+                <div class="price-wrap">
+                  <strong>від 890 грн</strong>
+                  <span>витончена база</span>
+                </div>
+                <a class="btn-secondary" href="#contact">Обрати</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-tag">комфорт</span>
+              <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80" alt="Жіночі штани">
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">Штани</h3>
+              <p class="product-desc">
+                Ідеальний баланс між зручністю, посадкою та сучасним виглядом.
+              </p>
+              <div class="product-bottom">
+                <div class="price-wrap">
+                  <strong>від 1190 грн</strong>
+                  <span>щоденна впевненість</span>
+                </div>
+                <a class="btn-secondary" href="#contact">Обрати</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-tag">м’якість</span>
+              <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80" alt="Жіночі кофти">
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">Кофти</h3>
+              <p class="product-desc">
+                Затишні моделі для прохолодних днів і комфортних образів.
+              </p>
+              <div class="product-bottom">
+                <div class="price-wrap">
+                  <strong>від 990 грн</strong>
+                  <span>тепло й стиль</span>
+                </div>
+                <a class="btn-secondary" href="#contact">Обрати</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="advantages">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="badge">Переваги</div>
+            <h2 class="section-title">Чому обирають Velmora</h2>
+          </div>
+          <p class="section-text">
+            Ми не просто продаємо одяг. Ми формуємо асортимент так, щоб
+            клієнт отримував задоволення від покупки й бачив реальну цінність.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-number">01</div>
+            <h3>Якісні матеріали</h3>
+            <p>
+              Ми підбираємо тканини, які приємні до тіла, добре виглядають
+              і зберігають форму після носіння.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-number">02</div>
+            <h3>Актуальний стиль</h3>
+            <p>
+              Наші моделі відповідають сучасним трендам, але залишаються
+              універсальними й доречними надовго.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-number">03</div>
+            <h3>Принцип ціна-якість</h3>
+            <p>
+              Ми будуємо пропозицію так, щоб клієнт отримував красиву,
+              практичну й доступну річ без компромісів.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="quote-box">
+          <p>Velmora — коли стиль виглядає дорого, а вибір залишається розумним</p>
+          <span>Естетика, комфорт і чесна якість у кожній деталі</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="badge">Контакти</div>
+            <h2>Зв’яжіться з нами</h2>
+            <p>
+              Напишіть нам, якщо хочете дізнатися більше про асортимент,
+              наявність розмірів або умови замовлення.
+            </p>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <strong>Телефон</strong>
+                <span>+38 (0ХХ) ХХХ-ХХ-ХХ</span>
+              </div>
+              <div class="contact-item">
+                <strong>Електронна пошта</strong>
+                <span>velmora.shop@пошта.ua</span>
+              </div>
+              <div class="contact-item">
+                <strong>Інстаграм</strong>
+                <span>@velmora.shop</span>
+              </div>
+              <div class="contact-item">
+                <strong>Графік роботи</strong>
+                <span>Щодня: 10:00–20:00</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Ім’я</label>
+                <input id="name" type="text" placeholder="Ваше ім’я">
+              </div>
+
+              <div class="field">
+                <label for="phone">Телефон</label>
+                <input id="phone" type="tel" placeholder="+38 (0ХХ) ХХХ-ХХ-ХХ">
+              </div>
+
+              <div class="field-full">
+                <label for="message">Повідомлення</label>
+                <textarea id="message" placeholder="Напишіть, що вас цікавить: категорія, розмір, модель або консультація"></textarea>
+              </div>
+
+              <div class="field-full">
+                <button type="button" class="btn">Надіслати запит</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-box">
+      <span>© 2026 Velmora. Усі права захищено.</span>
+      <span>Velmora — одяг, що поєднує стиль, комфорт і принцип ціна-якість.</span>
+    </div>
+  </footer>
+
+</body>
+</html>
